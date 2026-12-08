@@ -1,205 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=0.9">
-
-  <title>2026 / 2027 El Ni&ntilde;o dashboard</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 / 2027 El Niño dashboard</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7fa;
-      margin: 0;
-      padding: 20px;
-    }
-
-    h1 {
-      text-align: center;
-      color: #003366;
-    }
-
-    .container {
-      max-width: 1400px;
-      margin: auto;
-    }
-
-    .card {
-      background: white;
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 25px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    .card h2 {
-      margin-top: 0;
-      color: #004080;
-    }
-
-    .card img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-    }
-
-    .updated {
-      text-align: center;
-      color: #666;
-      margin-bottom: 20px;
-    }
+    body { margin: 0; background: #f5f7fa; color: #173044; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 87.5rem; margin: auto; padding: 1rem; }
+    header { margin-bottom: 1.5rem; }
+    h1 { margin: 0; color: #003366; line-height: 1.2; }
+    header p { margin: .5rem 0; }
+    a { color: #005477; }
+    :focus-visible { outline: 3px solid #005477; outline-offset: 3px; }
+    .card { padding: 1rem; border: 1px solid #d4dfe9; border-radius: .75rem; background: white; }
+    #controls { margin-bottom: 1rem; }
+    .selectors { display: flex; flex-wrap: wrap; gap: .75rem 1rem; }
+    label { display: flex; flex: 1 1 10rem; flex-direction: column; gap: .25rem; min-width: 0; font-weight: 600; }
+    label:first-child { flex-basis: 20rem; }
+    label[hidden] { display: none; }
+    select { width: 100%; min-height: 2.75rem; padding: .4rem; border: 1px solid #627684; border-radius: .35rem; background: white; color: inherit; font: inherit; }
+    #controls p { margin: .75rem 0 0; }
+    #figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 31rem), 1fr)); gap: 1rem; }
+    figure { margin: 0; min-width: 0; }
+    figure h2 { margin: 0 0 .5rem; color: #004080; font-size: 1.15rem; }
+    figure img { display: block; width: 100%; height: auto; }
+    figure img[hidden] { display: none; }
+    .image-status:empty { margin: 0; }
+    figure a { display: inline-block; margin-top: .5rem; }
   </style>
 </head>
-
 <body>
+  <main>
+    <header>
+      <h1>2026 / 2027 El Niño dashboard</h1>
+      <p>Images and data are refreshed automatically from NIWA web services</p>
+    </header>
 
-  <div class="container">
+    <section id="controls" class="card" aria-label="Figure selectors" hidden>
+      <div class="selectors">
+        <label>View
+          <select id="view">
+            <option value="year-to-year">Year-to-year comparison</option>
+            <option value="time-series">RONI and TONI time series</option>
+            <option value="relative-indices">Relative Niño indices</option>
+            <option value="global-anomalies">Global sea surface temperature anomalies</option>
+          </select>
+        </label>
+        <label id="window-control">Averaging window <select id="window"></select></label>
+        <label id="region-control">Region
+          <select id="region">
+            <option value="both">Both indices</option>
+            <option value="nino34">RONI (Niño 3.4)</option>
+            <option value="nino3">Niño 3</option>
+          </select>
+        </label>
+      </div>
+      <p><a id="permalink">Link to this selection</a></p>
+    </section>
 
-    <h1>2026 / 2027 El Ni&ntilde;o dashboard</h1>
+    <div id="figures"></div>
 
-    <div class="updated">
-      Images and data are refreshed automatically from NIWA web services.
-    </div>
+    <noscript>
+      <p>Enable JavaScript to switch figures and share selections, or open the default comparisons directly:</p>
+      <ul>
+        <li><a href="https://webstatic.niwa.co.nz/sco/RONI_30_days_year_to_year_comparison.png">RONI (Niño 3.4) — 30-day comparison</a></li>
+        <li><a href="https://webstatic.niwa.co.nz/sco/RONI_3_30_days_year_to_year_comparison.png">Niño 3 — 30-day comparison</a></li>
+      </ul>
+    </noscript>
 
-    <div class="card">
-      <h2>RONI (Ni&ntilde;o 3.4) 30-day Year-to-Year Comparison</h2>
-
-      <a href="https://webstatic.niwa.co.nz/sco/RONI_30_days_year_to_year_comparison.png" target="_blank">
-        <img src="https://webstatic.niwa.co.nz/sco/RONI_30_days_year_to_year_comparison.png" class="card-image"
-          alt="RONI 30-day Year-to-Year Comparison" onclick="downloadImage(this.src, this.src.split('/').pop())"
-          style="width:100%; height:auto;">
-      </a>
-    </div>
-
-    <div class="card">
-      <h2>Ni&ntilde;o 3 30-day Year-to-Year Comparison</h2>
-
-      <a href="https://webstatic.niwa.co.nz/sco/RONI_3_30_days_year_to_year_comparison.png" target="_blank">
-        <img src="https://webstatic.niwa.co.nz/sco/RONI_3_30_days_year_to_year_comparison.png" class="card-image"
-          alt="Nino 3 30-day Year-to-Year Comparison" onclick="downloadImage(this.src, this.src.split('/').pop())"
-          style="width:100%; height:auto;">
-      </a>
-    </div>
-
-    <div class="card">
-      <h2>RONI (Ni&ntilde;o 3.4)7-day Year-to-Year Comparison</h2>
-
-      <a href="https://webstatic.niwa.co.nz/sco/RONI_7_days_year_to_year_comparison.png" target="_blank">
-        <img src="https://webstatic.niwa.co.nz/sco/RONI_7_days_year_to_year_comparison.png" class="card-image"
-          alt="RONI 7-day Year-to-Year Comparison" onclick="downloadImage(this.src, this.src.split('/').pop())"
-          style="width:100%; height:auto;">
-      </a>
-    </div>
-
-    <div class="card">
-      <h2>Ni&ntilde;o 3 7-day Year-to-Year Comparison</h2>
-
-      <a href="https://webstatic.niwa.co.nz/sco/RONI_3_7_days_year_to_year_comparison.png" target="_blank">
-        <img src="https://webstatic.niwa.co.nz/sco/RONI_3_7_days_year_to_year_comparison.png" class="card-image"
-          alt="Nino 3 7-day Year-to-Year Comparison" onclick="downloadImage(this.src, this.src.split('/').pop())"
-          style="width:100%; height:auto;">
-      </a>
-    </div>
-
-  <div class="card">
-    <h2>RONI and TONI time series</h2>
-
-    <a href="https://webstatic.niwa.co.nz/sco/NINO_3.4_combined.png" target="_blank">
-      <img src="https://webstatic.niwa.co.nz/sco/NINO_3.4_combined.png"
-        alt="RONI and TONI time series (1, 7, 30 and 90 days)" style="width:100%; height:auto;">
-    </a>
-  </div>
-
-  <div class="card">
-    <h2>All relative Ni&ntilde;o indices, 1-day aggregation</h2>
-
-    <a href="https://webstatic.niwa.co.nz/sco/rNinos_1days_agg.png" target="_blank">
-      <img src="https://webstatic.niwa.co.nz/sco/rNinos_1days_agg.png"
-        alt="All relative Nino indices, 1-day aggregation" style="width:100%; height:auto;">
-    </a>
-  </div>
-
-  <div class="card">
-    <h2>All relative Ni&ntilde;o indices, 7-days aggregation</h2>
-
-    <a href="https://webstatic.niwa.co.nz/sco/rNinos_7days_agg.png" target="_blank">
-      <img src="https://webstatic.niwa.co.nz/sco/rNinos_7days_agg.png"
-        alt="All relative Nino indices, 7-days aggregation" style="width:100%; height:auto;">
-    </a>
-  </div>
-
-  <div class="card">
-    <h2>All relative Ni&ntilde;o indices, 30-days aggregation</h2>
-
-    <a href="https://webstatic.niwa.co.nz/sco/rNinos_30days_agg.png" target="_blank">
-      <img src="https://webstatic.niwa.co.nz/sco/rNinos_30days_agg.png"
-        alt="All relative Nino indices, 30-days aggregation" style="width:100%; height:auto;">
-    </a>
-  </div>
-
-  <div class="card">
-    <h2>Global OISST Anomaly (1 Day)</h2>
-    <a href="https://webstatic.niwa.co.nz/sco/Global_OISST_anomalies_1days_latest.png" target="_blank">
-      <img src="https://webstatic.niwa.co.nz/sco/Global_OISST_anomalies_1days_latest.png"
-        alt="Global OISST Anomaly (1 Day)" style="width:100%; height:auto;">
-    </a>
-  </div>
-
-  <div class="card">
-    <h2>Global OISST Anomaly (15 Days)</h2>
-    <a href="https://webstatic.niwa.co.nz/sco/Global_OISST_anomalies_15days_latest.png" target="_blank">
-      <img src="https://webstatic.niwa.co.nz/sco/Global_OISST_anomalies_15days_latest.png"
-        alt="Global OISST Anomaly (15 Days)" style="width:100%; height:auto;">
-    </a>
-  </div>
-
-  <div class="card">
-    <h2>Global OISST Anomaly (30 Days)</h2>
-
-    <a href="https://webstatic.niwa.co.nz/sco/Global_OISST_anomalies_30days_latest.png" target="_blank">
-      <img src="https://webstatic.niwa.co.nz/sco/Global_OISST_anomalies_30days_latest.png"
-        alt="Global OISST Anomaly (30 Days)" style="width:100%; height:auto;">
-    </a>
-  </div>
-
-  </div>
+    <template id="figure-template">
+      <figure class="card">
+        <figcaption><h2></h2></figcaption>
+        <img alt="">
+        <p class="image-status" role="status"></p>
+        <a target="_blank" rel="noopener">Open original PNG (new tab)</a>
+      </figure>
+    </template>
+  </main>
 
   <script>
-    const timestamp = new Date().getTime();
+    const base = 'https://webstatic.niwa.co.nz/sco/';
+    const windows = {
+      'year-to-year': ['30', '7'],
+      'time-series': [],
+      'relative-indices': ['30', '7', '1'],
+      'global-anomalies': ['30', '15', '1'],
+    };
+    const byId = id => document.getElementById(id);
+    const viewSelect = byId('view');
+    const windowSelect = byId('window');
+    const regionSelect = byId('region');
+    const controls = byId('controls');
 
-    document.querySelectorAll("img").forEach(img => {
-      img.src += "?v=" + timestamp;
-    });
-  </script>
-
-  <script>
-    async function downloadImage(url, filename) {
-      try {
-        const response = await fetch(url);
-        const blob = await response.blob();
-
-        const blobUrl = URL.createObjectURL(blob);
-
-        const a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = filename;
-
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-
-        URL.revokeObjectURL(blobUrl);
-
-      } catch (error) {
-        console.error("Download failed:", error);
-
-        // Fallback: open image in a new tab
-        window.open(url, "_blank");
+    function selectedFigures(view, days, region) {
+      if (view === 'year-to-year') {
+        return [
+          ['nino34', `RONI (Niño 3.4) — ${days}-day year-to-year comparison`, `RONI_${days}_days_year_to_year_comparison.png`],
+          ['nino3', `Niño 3 — ${days}-day year-to-year comparison`, `RONI_3_${days}_days_year_to_year_comparison.png`],
+        ].filter(([id]) => region === 'both' || id === region).map(([, title, file]) => [title, file]);
       }
+      if (view === 'time-series') {
+        return [['RONI and TONI time series (1, 7, 30 and 90 days)', 'NINO_3.4_combined.png']];
+      }
+      if (view === 'relative-indices') {
+        return [[`Relative Niño indices — ${days}-day aggregation`, `rNinos_${days}days_agg.png`]];
+      }
+      return [[`Global OISST anomalies — ${days}-day average`, `Global_OISST_anomalies_${days}days_latest.png`]];
     }
+
+    function makeFigure([title, file]) {
+      const figure = byId('figure-template').content.cloneNode(true);
+      const image = figure.querySelector('img');
+      const link = figure.querySelector('a');
+      const figureStatus = figure.querySelector('.image-status');
+      figure.querySelector('h2').textContent = title;
+      image.alt = title;
+      link.href = base + file;
+      link.setAttribute('aria-label', `Open original PNG for ${title} (new tab)`);
+      image.addEventListener('error', () => {
+        image.hidden = true;
+        figureStatus.textContent = 'NIWA image unavailable. Try opening the original PNG.';
+      });
+      image.src = link.href;
+      return figure;
+    }
+
+    function showSelection() {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const requestedView = params.get('view');
+      const view = Object.hasOwn(windows, requestedView) ? requestedView : 'year-to-year';
+      const availableWindows = windows[view];
+      const requestedWindow = params.get('window');
+      const days = availableWindows.includes(requestedWindow) ? requestedWindow : availableWindows[0];
+      const requestedRegion = params.get('region');
+      const region = ['nino34', 'nino3'].includes(requestedRegion) ? requestedRegion : 'both';
+
+      viewSelect.value = view;
+      byId('window-control').hidden = !days;
+      windowSelect.replaceChildren(...availableWindows.map(value => new Option(`${value} ${value === '1' ? 'day' : 'days'}`, value)));
+      if (days) windowSelect.value = days;
+      const comparing = view === 'year-to-year';
+      byId('region-control').hidden = !comparing;
+      regionSelect.value = comparing ? region : 'both';
+
+      const selection = new URLSearchParams({view});
+      if (days) selection.set('window', days);
+      if (comparing) selection.set('region', region);
+      byId('permalink').href = `#${selection}`;
+      byId('figures').replaceChildren(...selectedFigures(view, days, region).map(makeFigure));
+    }
+
+    controls.addEventListener('change', event => {
+      const view = viewSelect.value;
+      const params = new URLSearchParams({view});
+      // Changing views starts at that view's defaults rather than carrying across unrelated controls.
+      if (event.target !== viewSelect) {
+        if (windowSelect.value) params.set('window', windowSelect.value);
+        if (view === 'year-to-year') params.set('region', regionSelect.value);
+      }
+      location.hash = params.toString();
+    });
+    addEventListener('hashchange', showSelection);
+    showSelection();
+    controls.hidden = false;
   </script>
-
 </body>
-
 </html>
